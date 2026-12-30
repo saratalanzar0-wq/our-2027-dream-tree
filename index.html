@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our 2027 Dream Tree ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  text-align: center;
+  color: #984c70;
+  background: linear-gradient(145deg,#fff0f6,#ffe0ed,#fff7fa);
+  min-height: 100vh;
+}
+
+header {
+  padding: 35px 15px 10px;
+}
+
+h1 {
+  font-size: 34px;
+  color: #d65d91;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-style: italic;
+  font-size: 16px;
+}
+
+.tree-area {
+  position: relative;
+  max-width: 440px;
+  height: 390px;
+  margin: 15px auto;
+}
+
+.tree {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85px;
+  height: 175px;
+  background: linear-gradient(90deg,#986044,#c78a68,#986044);
+  border-radius: 45% 45% 12px 12px;
+}
+
+.tree::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 235px;
+  background: #eaa5c4;
+  border-radius: 48% 52% 43% 57%;
+  left: 50%;
+  top: -190px;
+  transform: translateX(-50%);
+  box-shadow:
+    -70px 30px 0 -15px #f2bad1,
+    70px 25px 0 -12px #f2bad1,
+    0 -30px 0 -15px #f7c8da;
+  z-index: -1;
+}
+
+.heart {
+  position: absolute;
+  border: none;
+  background: transparent;
+  font-size: 30px;
+  cursor: pointer;
+  transition: transform .2s;
+  filter: drop-shadow(0 2px 3px #d77ca5);
+}
+
+.heart:hover {
+  transform: scale(1.35);
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 15%;
+  width: 70%;
+  height: 15px;
+  background: #dba4ba;
+  border-radius: 50%;
+}
+
+.form-area {
+  background: #ffffffc9;
+  max-width: 380px;
+  margin: 20px auto;
+  padding: 23px;
+  border-radius: 22px;
+  box-shadow: 0 5px 20px #d98cac33;
+}
+
+input, textarea {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  border: 1px solid #efbad0;
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+  font-family: inherit;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+
+button.add {
+  background: #df82aa;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 25px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button.add:hover {
+  background: #c75f90;
+}
+
+#message {
+  color: #bd5c88;
+  margin-top: 12px;
+}
+
+footer {
+  padding: 25px;
+  font-style: italic;
+  color: #c16c92;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Our 2027 Dream Tree ♡</h1>
+  <p class="subtitle">
+    Every heart holds a dream.
+  </p>
+  <p>🌸 Let's grow our dreams together 🌸</p>
+</header>
+
+<div class="tree-area" id="tree">
+  <div class="tree"></div>
+  <div class="ground"></div>
+</div>
+
+<section class="form-area">
+  <h2>♡ Add Your Dream ♡</h2>
+
+  <input id="name" placeholder="Your name...">
+
+  <textarea id="goal"
+  placeholder="What's your dream for 2027?"></textarea>
+
+  <button class="add" onclick="addDream()">
+    Add to our tree ♡
+  </button>
+
+  <p id="message"></p>
+</section>
+
+<footer>
+  Made with love, From Sara ♡
+  <p>2027 — A year of dreams and possibilities.</p>
+</footer>
+
+<script>
+const tree = document.getElementById("tree");
+
+function addHeart(dream, index) {
+  const heart = document.createElement("button");
+  heart.className = "heart";
+  heart.textContent = "💗";
+
+  const positions = [
+    [12, 18], [35, 5], [58, 15],
+    [75, 28], [20, 42], [48, 35],
+    [65, 48], [32, 60], [80, 60],
+    [8, 65], [52, 70], [42, 20]
+  ];
+
+  const pos = positions[index % positions.length];
+
+  heart.style.left = pos[0] + "%";
+  heart.style.top = pos[1] + "%";
+
+  heart.title = dream.name + ": " + dream.goal;
+
+  heart.onclick = () => {
+    alert(dream.name + "\n\n" + dream.goal);
+  };
+
+  tree.appendChild(heart);
+}
+
+let dreams = JSON.parse(
+  localStorage.getItem("dreams2027") || "[]"
+);
+
+function renderDreams() {
+  document.querySelectorAll(".heart").forEach(
+    heart => heart.remove()
+  );
+
+  dreams.forEach((dream, index) => {
+    addHeart(dream, index);
+  });
+}
+
+function addDream() {
+  const name = document.getElementById("name").value.trim();
+  const goal = document.getElementById("goal").value.trim();
+  const message = document.getElementById("message");
+
+  if (!name || !goal) {
+    message.textContent = "Please fill in both fields ♡";
+    return;
+  }
+
+  dreams.push({ name, goal });
+
+  localStorage.setItem(
+    "dreams2027",
+    JSON.stringify(dreams)
+  );
+
+  renderDreams();
+
+  document.getElementById("name").value = "";
+  document.getElementById("goal").value = "";
+
+  message.textContent = "Your dream is now on our tree! 💗";
+}
+
+renderDreams();
+</script>
+
+</body>
+</html>
